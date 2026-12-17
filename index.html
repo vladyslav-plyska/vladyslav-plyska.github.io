@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vladyslav Plyska, backend engineer</title>
+<meta name="claude:search" content="Interactive portfolio of a senior backend engineer working with Node.js and TypeScript. It opens in a light-speed tunnel of glowing streaks that turns into a living network of cables and servers with light pulses racing along the wires; as the visitor scrolls, a bright request travels through the network and lights up a service for each real career case. Ends with a 200 OK response holding contact links and a CV.">
+<meta name="description" content="Senior backend engineer, Node.js and TypeScript. Follow one request through the systems I've built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040b16;--glass:rgba(6,20,36,.72);--ink:#fff;--mute:#9fb8cf;--sky:#8fd3ff;--pink:#ff5c8a;--line:#163a5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(4,11,22,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(143,211,255,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.logo{font-weight:600;display:flex;align-items:center;gap:10px}
+.led{width:9px;height:9px;border-radius:50%;background:#4dffa6;box-shadow:0 0 10px #4dffa6;animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+nav{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(143,211,255,.25);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:rgba(6,20,36,.5);transition:.2s}
+.btn:hover{border-color:var(--sky);box-shadow:0 0 18px rgba(143,211,255,.25)}
+.btn.hot{background:var(--pink);border-color:var(--pink);color:#1a0610}
+.btn.hot:hover{box-shadow:0 0 26px rgba(255,92,138,.6)}
+@media(max-width:600px){.logo span{display:none}.btn{padding:0 11px;font-size:14px}}
+
+.hero{min-height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+.hero .txt{max-width:620px}
+.hero h1{font-weight:300;font-size:clamp(42px,7vw,86px);line-height:1;margin:0 0 22px;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(4,11,22,.9)}
+.hero h1 strong{display:block;font-weight:800;background:linear-gradient(90deg,#fff 30%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c6d8e8;font-size:19px;max-width:48ch;margin:0 0 28px;text-shadow:0 1px 16px rgba(4,11,22,1)}
+.term{background:var(--glass);backdrop-filter:blur(6px);border:1px solid rgba(143,211,255,.18);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.7;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.term .cmd{color:#fff}.term .cmd b{color:var(--pink)}
+.term .log{height:6.8em;overflow:hidden;color:var(--mute)}
+.term .log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .ok{color:#4dffa6}.term .ms{color:var(--sky)}
+.hint{margin-top:30px;display:flex;align-items:center;gap:12px;color:var(--sky);font-size:15px}
+.hint i{width:22px;height:36px;border:2px solid var(--sky);border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--pink);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+
+.stop{min-height:92vh;display:flex;align-items:center;padding:6vh 0}
+.card{max-width:600px;background:var(--glass);backdrop-filter:blur(8px);border:1px solid rgba(143,211,255,.14);border-radius:18px;padding:30px 32px;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s,border-color .6s,box-shadow .6s}
+.stop.seen .card{opacity:1;transform:none}
+.stop.hit .card{border-color:rgba(255,92,138,.55);box-shadow:0 0 0 1px rgba(255,92,138,.15),0 0 50px rgba(255,92,138,.12)}
+.svc{font-size:13px;color:var(--sky);margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.svc .st{color:var(--mute)}
+.stop.hit .svc .st{color:#4dffa6}
+.card h2{font-weight:600;font-size:clamp(26px,3.3vw,36px);line-height:1.12;margin:0 0 14px}
+.card p{margin:0 0 10px;color:#d4e3f0}
+.where{font-size:14px;color:var(--mute)!important;margin-top:14px!important}
+.fig{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:22px 0 4px;padding-top:18px;border-top:1px dashed rgba(143,211,255,.2)}
+.fig b{font-weight:800;font-size:clamp(46px,6vw,72px);line-height:1;color:var(--pink);text-shadow:0 0 30px rgba(255,92,138,.45)}
+.fig small{color:var(--mute);font-size:15px;max-width:26ch}
+@media(max-width:760px){.wrap{padding-right:64px}.card{padding:22px 20px}.hero.wrap{padding-right:24px}}
+
+.resp{min-height:100vh;display:flex;align-items:center;padding:8vh 0 12vh}
+.resp .card{max-width:680px}
+.status{font-size:clamp(52px,9vw,104px);font-weight:800;line-height:1;margin:0 0 6px}
+.status em{font-style:normal;color:#4dffa6;text-shadow:0 0 34px rgba(77,255,166,.5)}
+.resp h2{font-weight:300!important}
+pre.json{background:rgba(0,0,0,.35);border:1px solid rgba(143,211,255,.15);border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.75;overflow-x:auto;margin:18px 0 24px}
+.json .k{color:var(--sky)}.json .s{color:#ffc2d3}.json .b{color:#4dffa6}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{min-height:52px;padding:0 22px;font-size:16px}
+.stack{display:flex;flex-wrap:wrap;gap:7px;margin:26px 0 0;padding:0;list-style:none}
+.stack li{border:1px solid rgba(143,211,255,.2);border-radius:999px;padding:3px 11px;font-size:13.5px;color:var(--mute)}
+footer{border-top:1px solid rgba(143,211,255,.12);color:var(--mute);font-size:14px;padding:22px 0;background:rgba(4,11,22,.85)}
+
+/* route log */
+.rlog{position:fixed;right:20px;top:82px;width:250px;z-index:6;background:rgba(6,20,36,.8);backdrop-filter:blur(10px);border:1px solid rgba(143,211,255,.16);border-radius:14px;padding:14px 14px 12px;font-size:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.rlog .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mute);margin-bottom:6px}
+.rlog .hd b{color:#fff;font-weight:600;font-size:13px}
+.lat{font-size:12px;color:var(--mute);margin:0 0 10px}
+.lat b{color:var(--sky);font-weight:600;font-size:20px}
+.bar{height:3px;background:rgba(143,211,255,.12);border-radius:2px;margin:0 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink))}
+.rlog ol{list-style:none;margin:0;padding:0}
+.rlog li a{display:flex;align-items:center;gap:10px;min-height:32px;padding:3px 8px;border-radius:8px;color:var(--mute);text-decoration:none}
+.rlog li a:hover{background:rgba(143,211,255,.08);color:#fff}
+.rlog li a i{width:7px;height:7px;border-radius:50%;background:rgba(143,211,255,.3);flex:none}
+.rlog li.done a i{background:#4dffa6}
+.rlog li.cur a{color:#fff;background:rgba(255,92,138,.12)}
+.rlog li.cur a i{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.rlog .tg{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(143,211,255,.12)}
+.rlog .tg button{flex:1;min-height:36px;border-radius:8px;border:1px solid rgba(143,211,255,.2);background:transparent;color:var(--mute);font:600 12px "JetBrains Mono",monospace;cursor:pointer}
+.rlog .tg button[aria-pressed=true]{color:#fff;border-color:var(--sky)}
+.jump{display:none;position:fixed;right:16px;bottom:16px;z-index:7;min-height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--pink);color:#1a0610;font:600 15px "Hanken Grotesk",sans-serif;box-shadow:0 8px 30px rgba(255,92,138,.4);cursor:pointer}
+@media(max-width:1099px){.rlog{display:none;top:auto;bottom:76px;right:16px;width:min(290px,calc(100vw - 32px))}.rlog.open{display:block}.jump{display:block}}
+
+/* boot loader */
+#boot{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .5s;cursor:pointer}
+#boot.gone{opacity:0;pointer-events:none}
+#boot pre{font-size:14px;line-height:1.9;color:var(--mute);margin:0;padding:24px;min-width:min(420px,90vw)}
+#boot .ok{color:#4dffa6}#boot .pk{color:var(--pink)}
+
+@media(prefers-reduced-motion:reduce){#boot{display:none}.card{opacity:1;transform:none;transition:none}.led,.hint i::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="boot" class="mono" aria-hidden="true"><pre id="bootTxt"></pre></div>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<aside class="rlog mono" id="rlog" aria-label="Route log: jump to a case">
+  <div class="hd"><b>Route log</b><span id="hop">hop 0/8</span></div>
+  <p class="lat">latency <b id="lat">0.0</b> yrs</p>
+  <div class="bar"><i id="bar"></i></div>
+  <ol id="rl"></ol>
+  <div class="tg">
+    <button id="snd" aria-pressed="false">sound off</button>
+    <button id="mot" aria-pressed="true">motion on</button>
+  </div>
+</aside>
+<button class="jump" id="jump" aria-controls="rlog" aria-expanded="false">Cases ▴</button>
+
+<header><div class="wrap">
+  <div class="logo"><i class="led"></i><span>Vladyslav Plyska</span></div>
+  <nav>
+    <a class="btn" href="https://www.linkedin.com/in/vlad-plyska" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="Vladyslav_Plyska_CV.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="btn hot" href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="wrap hero" id="top" data-station="client">
+  <div class="txt">
+    <h1>Vladyslav Plyska <strong>Senior backend engineer</strong></h1>
+    <p>7 years of Node.js and TypeScript behind fintech, trading, real estate and analytics products. Scroll to send one request through the systems I've built.</p>
+    <div class="term mono" aria-label="Live request log">
+      <div class="cmd"><b>$</b> curl https://vlad.engineer/hire</div>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="hint"><i></i>Scroll to send the request</div>
+  </div>
+</section>
+
+<div id="stops"></div>
+
+<section class="wrap resp stop" id="contact" data-station="200 OK">
+  <div class="card">
+    <p class="status"><em>200</em> OK</p>
+    <h2>Request handled. Here is how to reach me.</h2>
+<pre class="json mono">{
+  <span class="k">"name"</span>: <span class="s">"Vladyslav Plyska"</span>,
+  <span class="k">"role"</span>: <span class="s">"Senior Backend Engineer, full-stack when needed"</span>,
+  <span class="k">"stack"</span>: <span class="s">"Node.js, TypeScript, NestJS, React"</span>,
+  <span class="k">"location"</span>: <span class="s">"Lviv, Ukraine (UTC+2), remote"</span>,
+  <span class="k">"contract"</span>: <span class="s">"B2B"</span>,
+  <span class="k">"email"</span>: <span class="s">"pluska2015@gmail.com"</span>,
+  <span class="k">"available"</span>: <span class="b">true</span>
+}</pre>
+    <div class="cta">
+      <a class="btn hot" href="https://www.linkedin.com/in/vlad-plyska" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="Vladyslav_Plyska_CV.pdf" target="_blank" rel="noopener">Open my CV</a>
+      <a class="btn" href="mailto:pluska2015@gmail.com">Email me</a>
+    </div>
+    <ul class="stack" aria-label="Tech stack"></ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Vladyslav Plyska · Senior backend engineer · Client names kept private under NDA · Click the network to send packets</div></footer>
+
+<script>
+{
+const stops = [
+  {svc:"api-gateway", t:"Senior engineer at SoftServe, remote from Lviv",
+   p:["I build and run backends for US and European products: a construction SaaS with an AI assistant, an event-sourced stock trading platform, Amazon marketing analytics, property management.","Mostly microservices and event-driven systems, with React when a feature needs it."],
+   w:"2019 to now · fully remote", n:"7 yrs", s:"of production Node.js and TypeScript"},
+  {svc:"test-runner", t:"Took a codebase from zero tests to about 2,000",
+   p:["On a marketing analytics platform with no automated tests, I ran hands-on workshops for a 7-person team and together we wrote ~2,000 tests in 2–3 months.","Then I set up a \"test for every bug\" rule. Recurring regressions stopped, and the team went back to shipping features."],
+   w:"Kultprosvet · NestJS, Jest", n:"0→2k", s:"tests, with a team of 7 trained"},
+  {svc:"orders-service", t:"Turned investor orders into real trades",
+   p:["On a US investment platform I built order execution: investor orders become internal trading orders filled through partial trades, with charges recalculated and validated so clients pay the right amount.","I also moved legacy order handlers to an event-sourced pipeline with domain events and Kafka."],
+   w:"SoftServe · DDD, CQRS, Event Sourcing, Kafka", n:"CQRS", s:"event-sourced pipeline, learned on an in-house framework with no docs"},
+  {svc:"notification-svc", t:"One notification service instead of four",
+   p:["On a property management platform I redesigned the central email and in-app notification service. 4+ domain services now integrate once instead of each writing their own logic.","I also ran a database indexing workshop for 10–12 engineers to stop slow-query incidents."],
+   w:"SoftServe · NestJS, PostgreSQL, AWS", n:"4+", s:"services share one integration"},
+  {svc:"snowflake", t:"Made the business's key query 3x faster",
+   p:["A business-critical analytics query in Snowflake took ~30 seconds. I cut it to ~10, and the analytics the business relied on got fast again.","I also built the integration service that collects external data and unifies it in Snowflake."],
+   w:"Kultprosvet · Snowflake, AWS SQS, Lambda", n:"3×", s:"faster, ~30 s down to ~10 s"},
+  {svc:"prod-server", t:"Found a crypto-miner in production",
+   p:["As lead backend engineer on a pet boarding marketplace, I designed the architecture from scratch for a team of 5.","When the server kept restarting, I found a crypto-miner on it and removed it. Load dropped by ~80% and the restarts ended."],
+   w:"Freelance lead · Docker, Nginx, Socket.io", n:"−80%", s:"server load after the fix"},
+  {svc:"ai-agent", t:"AI agents that fix bugs, with me owning every change",
+   p:["On a construction management SaaS I maintain the AI assistant that reads project data and calls tools, with users approving every change.","I introduced an agent-based bug-fixing workflow: agents investigate, rate confidence, implement and review, and I verify each fix."],
+   w:"SoftServe · AI agents, tool calling · Anthropic Claude Developer certified", n:"~30%", s:"faster bug fixes, ~60 shipped"},
+  {svc:"mentor", t:"I grow engineers, too",
+   p:["I mentored a career-switcher from trainee to professional Node.js developer, and helped another beginner land a mid-level .NET job.","I teach computer science part-time at a school in Lviv. My team lead nominated me for a Tech Lead role."],
+   w:"Mentoring and leadership", n:"2", s:"beginners mentored into the industry"}
+];
+const stack = ["Node.js","TypeScript","NestJS","Express","React","Next.js","GraphQL","REST","WebSockets","PostgreSQL","MySQL","MongoDB","Redis","Snowflake","Elasticsearch","Kafka","RabbitMQ","BullMQ","AWS Lambda · SQS · SNS · S3","Docker","CI/CD","Jest · TDD","Claude Code · Cursor"];
+
+document.getElementById("stops").innerHTML = stops.map((s,i)=>`
+  <section class="wrap stop" id="hop-${i+1}" data-station="${s.svc}">
+    <div class="card">
+      <p class="svc mono"><span>→ ${s.svc}</span><span class="st">hop ${i+1}/${stops.length} · waiting</span></p>
+      <h2>${s.t}</h2>
+      ${s.p.map(x=>`<p>${x}</p>`).join("")}
+      <p class="where">${s.w}</p>
+      <div class="fig"><b data-v="${s.n}">${s.n}</b><small>${s.s}</small></div>
+    </div>
+  </section>`).join("");
+document.querySelector(".stack").innerHTML = stack.map(x=>`<li>${x}</li>`).join("");
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const labels = ["Who I am","0 → 2k tests","Trading orders","Notifications","Snowflake 3×","Crypto-miner −80%","AI agents","Mentoring"];
+document.getElementById("rl").innerHTML = [["#top","Start"],...labels.map((l,i)=>["#hop-"+(i+1),l]),["#contact","200 OK · Contact"]].map(([h,l])=>`<li><a href="${h}"><i></i>${l}</a></li>`).join("");
+const rlog=document.getElementById("rlog"), jump=document.getElementById("jump");
+jump.addEventListener("click",()=>{const o=rlog.classList.toggle("open");jump.setAttribute("aria-expanded",o);jump.textContent=o?"Close ▾":"Cases ▴";});
+rlog.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:reduce?"auto":"smooth",block:a.getAttribute("href")==="#top"?"start":"center"});rlog.classList.remove("open");jump.setAttribute("aria-expanded",false);jump.textContent="Cases ▴";}));
+const rlItems=[...rlog.querySelectorAll("li")], latEl=document.getElementById("lat"), hopEl=document.getElementById("hop"), barEl=document.getElementById("bar");
+
+/* boot loader */
+{const boot=document.getElementById("boot"), bt=document.getElementById("bootTxt");
+ const L=['> resolving vlad.engineer ...','> TCP connect 443 <span class="ok">ok</span>','> TLS handshake <span class="ok">ok</span>','> GET /engineers/vlad-plyska','< <span class="ok">200 OK</span> <span class="pk">· 7 years of backend</span>'];
+ let i=0; const done=()=>{boot.classList.add("gone");setTimeout(()=>boot.remove(),600);};
+ boot.addEventListener("click",done);
+ if(reduce) boot.remove(); else { const id=setInterval(()=>{ bt.innerHTML+= (i?"\n":"")+L[i]; if(++i>=L.length){clearInterval(id);setTimeout(done,450);} },260); }}
+
+/* sound (off until clicked) */
+let AC=null, master=null, hum=null, soundOn=false, lastTick=0;
+function blip(f,dur,vol,type){ if(!soundOn||!AC) return; const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(master); o.start(t); o.stop(t+dur+.03); }
+function chime(){ blip(660,.5,.09); setTimeout(()=>blip(990,.6,.07),90); }
+function tick(){ const n=performance.now(); if(n-lastTick<140) return; lastTick=n; blip(1600+Math.random()*1800,.045,.018,"triangle"); }
+const sndBtn=document.getElementById("snd");
+sndBtn.addEventListener("click",()=>{ try{
+  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.6; master.connect(AC.destination);
+    const lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=180; hum=AC.createGain(); hum.gain.value=0; lp.connect(hum).connect(master);
+    for(const [f,ty] of [[55,"sine"],[82.4,"triangle"]]){ const o=AC.createOscillator(); o.type=ty; o.frequency.value=f; o.connect(lp); o.start(); } }
+  AC.resume(); soundOn=!soundOn;
+  hum.gain.setTargetAtTime(soundOn?.05:0,AC.currentTime,.3);
+  sndBtn.textContent=soundOn?"sound on":"sound off"; sndBtn.setAttribute("aria-pressed",soundOn); if(soundOn) chime();
+ }catch(e){ sndBtn.textContent="no audio"; } });
+let motion=!reduce;
+const motBtn=document.getElementById("mot"); motBtn.textContent=motion?"motion on":"motion off"; motBtn.setAttribute("aria-pressed",motion);
+motBtn.addEventListener("click",()=>{ motion=!motion; motBtn.textContent=motion?"motion on":"motion off"; motBtn.setAttribute("aria-pressed",motion); });
+
+/* ---------- live request log ---------- */
+const logEl = document.getElementById("log");
+const routes = [["GET","/cases/tests"],["POST","/orders/execute"],["GET","/analytics/snowflake"],["PUT","/notifications/send"],["GET","/agents/bugfix"],["POST","/events/kafka"],["GET","/health"],["GET","/cv.pdf"]];
+function logLine(){
+  const [m,r] = routes[Math.random()*routes.length|0];
+  const d = new Date(), t = [d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":");
+  const ms = 4+Math.random()*38|0;
+  const div = document.createElement("div");
+  div.innerHTML = `${t}&nbsp;&nbsp;${m.padEnd(4,"\u00a0")}&nbsp;${r}&nbsp;&nbsp;<span class="ok">200</span>&nbsp;<span class="ms">${ms}ms</span>`;
+  logEl.appendChild(div);
+  while(logEl.children.length>4) logEl.firstChild.remove();
+}
+for(let i=0;i<4;i++) logLine();
+if(!reduce) setInterval(logLine, 900);
+
+/* ---------- canvas ---------- */
+const cv = document.getElementById("net"), ctx = cv.getContext("2d");
+let W=0,H=0,DPR=1,docH=0, nodes=[], edges=[], adj=[], packets=[], rings=[], sparks=[], stars=[];
+let main=null, stations=[], comet=0, scrollY=0, mouse={x:-999,y:-999};
+const PAR=[1,0.45];   // parallax: near, far
+const COL={sky:[143,211,255],pink:[255,92,138],green:[77,255,166],white:[235,245,255],violet:[180,140,255]};
+
+function sprite(rgb,size){
+  const c=document.createElement("canvas"); c.width=c.height=size;
+  const g=c.getContext("2d"), r=size/2, gr=g.createRadialGradient(r,r,0,r,r,r);
+  gr.addColorStop(0,"rgba(255,255,255,1)");
+  gr.addColorStop(.12,`rgba(${rgb},1)`);
+  gr.addColorStop(.35,`rgba(${rgb},.35)`);
+  gr.addColorStop(1,`rgba(${rgb},0)`);
+  g.fillStyle=gr; g.fillRect(0,0,size,size); return c;
+}
+const SPR={sky:sprite(COL.sky,64),pink:sprite(COL.pink,128),white:sprite(COL.white,256)};
+
+function poly(pts){
+  const cum=[0]; for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  const total=cum[cum.length-1];
+  return {pts,cum,total,at(s){
+    s=Math.max(0,Math.min(total,s)); let i=1; while(i<cum.length-1&&cum[i]<s) i++;
+    const a=pts[i-1],b=pts[i],L=(cum[i]-cum[i-1])||1,k=(s-cum[i-1])/L;
+    return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  }};
+}
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* warp tunnel stars */
+const STAR_COLS=["white","white","sky","sky","pink","violet"];
+function newStar(z){ let x,y; do{x=Math.random()*2-1;y=Math.random()*2-1;}while(x*x+y*y<.004); return {x,y,z:z??Math.random(),c:STAR_COLS[Math.random()*STAR_COLS.length|0]}; }
+
+function build(){
+  DPR=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight;
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  docH=document.documentElement.scrollHeight;
+  const narrow=W<760;
+  nodes=[]; edges=[]; adj=[]; packets=[]; seed=7;
+  stars=Array.from({length:Math.min(260,Math.round(W*H/6500))},()=>newStar());
+
+  const grid=(layer,x0,x1,y1,step,p)=>{
+    const cols=Math.max(1,Math.floor((x1-x0)/step)), rows=Math.ceil(y1/step), id=[];
+    for(let j=0;j<=rows;j++){ id[j]=[]; for(let i=0;i<=cols;i++){
+      if(rnd()<p){ id[j][i]=nodes.length; nodes.push({x:x0+i*step+(rnd()-.5)*step*.35,y:j*step+(rnd()-.5)*step*.35,layer,heat:0,big:rnd()<.12}); }
+    }}
+    const link=(a,b)=>{ if(a==null||b==null) return; const A=nodes[a],B=nodes[b];
+      const mid=rnd()<.5?[[A.x,A.y],[B.x,A.y],[B.x,B.y]]:[[A.x,A.y],[A.x,B.y],[B.x,B.y]];
+      const e=poly(mid); e.a=a; e.b=b; e.layer=layer; (adj[a]=adj[a]||[]).push(edges.length); (adj[b]=adj[b]||[]).push(edges.length); edges.push(e); };
+    for(let j=0;j<=rows;j++) for(let i=0;i<=cols;i++){
+      const me=id[j][i]; if(me==null) continue;
+      if(rnd()<.6) link(me,id[j][i+1]); if(rnd()<.6) link(me,id[j+1]?.[i]);
+      if(rnd()<.15) link(me,id[j+1]?.[i+1]);
+    }
+  };
+  grid(1,-40,W+40,docH*PAR[1]+H+100,narrow?110:140,.5);
+  if(narrow) grid(0,W-58,W-6,docH+100,52,.55);
+  else grid(0,W*.52,W>=1100?W-290:W-30,docH+100,96,.55);
+
+  const secs=[...document.querySelectorAll("[data-station]")];
+  stations=secs.map((el,i)=>{
+    const r=el.getBoundingClientRect(), y=r.top+scrollY+(i===0?r.height*.5:Math.min(r.height*.5,H*.5+40));
+    const x=narrow?W-32:(W>=1100?(i%2?W*.6:W*.72):(i%2?W*.72:W*.86));
+    return {el,x,y,name:el.dataset.station,lit:false,s:0};
+  });
+  const pts=[[stations[0].x,stations[0].y]];
+  for(let i=1;i<stations.length;i++){
+    const a=stations[i-1],b=stations[i],my=(a.y+b.y)/2;
+    pts.push([a.x,my],[b.x,my],[b.x,b.y]);
+  }
+  main=poly(pts);
+  stations.forEach((s,i)=>s.s=i===0?0:main.cum[i*3]);
+  if(reduce||!comet) comet=targetS();
+  for(let i=0;i<(narrow?40:110);i++) spawn();
+}
+
+function targetS(){
+  const cy=scrollY+H*.55, p=main.pts; let s=0;
+  for(let i=1;i<p.length;i++){
+    const a=p[i-1],b=p[i];
+    if(b[1]<=cy){ s=main.cum[i]; continue; }
+    if(a[1]<cy&&b[1]>a[1]) s=main.cum[i-1]+(cy-a[1]);
+    break;
+  }
+  return Math.min(s,main.total);
+}
+
+function spawn(fromNode){
+  let e, dir;
+  if(fromNode!=null && adj[fromNode]?.length){ const id=adj[fromNode][Math.random()*adj[fromNode].length|0]; e=edges[id]; dir=e.a===fromNode?1:-1; }
+  else { e=edges[Math.random()*edges.length|0]; dir=Math.random()<.5?1:-1; }
+  if(!e) return;
+  packets.push({e,s:0,dir,v:(e.layer?70:120)+Math.random()*140,c:Math.random()<.14?"pink":"sky",life:3+Math.random()*4});
+}
+
+function drawWarp(dt,a,t){
+  if(a<=0.01) return;
+  const narrow=W<760, cx=narrow?W*.5:W*.68, cy=narrow?H*.32:H*.48, f=Math.max(W,H)*.55;
+  const speed=(.11+(1-a)*.35)*(motion?1:0);      // gentle, speeds up a little on scroll
+  ctx.globalCompositeOperation="lighter";
+  // core glow
+  ctx.globalAlpha=a*(.4+.06*Math.sin(t*1.2)); const g=Math.min(W,H)*.7; ctx.drawImage(SPR.white,cx-g/2,cy-g/2,g,g);
+  ctx.globalAlpha=1;
+  for(const s of stars){
+    s.z-=speed*dt;
+    if(s.z<=.02){ Object.assign(s,newStar(1)); }
+    const x1=cx+s.x/s.z*f*.25, y1=cy+s.y/s.z*f*.25;
+    const z2=Math.min(1,s.z+.025+speed*.18), x2=cx+s.x/z2*f*.25, y2=cy+s.y/z2*f*.25;
+    if(x1<-200||x1>W+200||y1<-200||y1>H+200){ Object.assign(s,newStar(1)); continue; }
+    const k=1-s.z, rgb=COL[s.c];
+    ctx.strokeStyle=`rgba(${rgb},${Math.min(.85,k*1.1)*a})`;
+    ctx.lineWidth=.3+k*1.6;
+    ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x1,y1); ctx.stroke();
+  }
+  ctx.globalCompositeOperation="source-over";
+}
+
+function draw(dt){
+  const t=performance.now()/1000;
+  ctx.clearRect(0,0,W,H);
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  const warpA=Math.max(0,1-scrollY/(H*.85));
+  drawWarp(dt,warpA,t);
+  const netA=1-warpA*.7;
+  ctx.globalAlpha=1;
+
+  for(const e of edges){
+    const p=e.pts, oy=scrollY*PAR[e.layer];
+    if(Math.max(p[0][1],p[2][1])-oy<-40||Math.min(p[0][1],p[2][1])-oy>H+40) continue;
+    ctx.strokeStyle=e.layer?`rgba(60,120,180,${.10*netA})`:`rgba(80,150,215,${.22*netA})`;
+    ctx.lineWidth=e.layer?1:1.4;
+    ctx.beginPath(); ctx.moveTo(p[0][0],p[0][1]-oy); ctx.lineTo(p[1][0],p[1][1]-oy); ctx.lineTo(p[2][0],p[2][1]-oy); ctx.stroke();
+  }
+  for(const n of nodes){
+    const y=n.y-scrollY*PAR[n.layer]; if(y<-20||y>H+20) continue;
+    const d=Math.hypot(n.x-mouse.x,y-mouse.y); if(n.layer===0&&d<140) n.heat=Math.max(n.heat,1-d/140);
+    n.heat*=0.95;
+    const s=n.layer?2:(n.big?5:3);
+    ctx.fillStyle=n.layer?`rgba(110,170,230,${.25*netA})`:`rgba(${143+n.heat*112|0},${211-n.heat*60|0},255,${(.35+n.heat*.65)*netA})`;
+    ctx.fillRect(n.x-s,y-s,s*2,s*2);
+    if(n.heat>.05){ ctx.globalCompositeOperation="lighter"; ctx.globalAlpha=n.heat; const z=30+n.heat*30; ctx.drawImage(SPR.sky,n.x-z/2,y-z/2,z,z); ctx.globalAlpha=1; ctx.globalCompositeOperation="source-over"; }
+  }
+  ctx.globalCompositeOperation="lighter";
+  for(let i=packets.length-1;i>=0;i--){
+    const k=packets[i], e=k.e; k.s+=k.v*(motion?dt:0);
+    if(k.s>=e.total){
+      const end=k.dir>0?e.b:e.a; nodes[end].heat=Math.max(nodes[end].heat,e.layer?.4:1);
+      if(!e.layer){ const ny=nodes[end].y-scrollY; if(ny>0&&ny<H&&Math.random()<.35) tick(); }
+      k.life-=1;
+      if(k.life>0&&adj[end]?.length){ const id=adj[end][Math.random()*adj[end].length|0]; k.e=edges[id]; k.dir=k.e.a===end?1:-1; k.s=0; }
+      else { packets.splice(i,1); spawn(); }
+      continue;
+    }
+    const oy=scrollY*PAR[e.layer], pos=s=>e.at(k.dir>0?s:e.total-s);
+    const h=pos(k.s); if(h[1]-oy<-60||h[1]-oy>H+60) continue;
+    const rgb=COL[k.c], tail=e.layer?40:80, steps=8, base=(e.layer?.35:.9)*netA;
+    let prev=h;
+    for(let j=1;j<=steps;j++){
+      const q=pos(k.s-tail*j/steps);
+      ctx.strokeStyle=`rgba(${rgb},${(1-j/steps)*base})`; ctx.lineWidth=(e.layer?1.2:2.2)*(1-j/steps*.6);
+      ctx.beginPath(); ctx.moveTo(prev[0],prev[1]-oy); ctx.lineTo(q[0],q[1]-oy); ctx.stroke(); prev=q;
+    }
+    const z=e.layer?14:26; ctx.globalAlpha=(e.layer?.55:1)*netA; ctx.drawImage(SPR[k.c],h[0]-z/2,h[1]-oy-z/2,z,z); ctx.globalAlpha=1;
+  }
+  ctx.globalCompositeOperation="source-over";
+
+  // main route
+  const p=main.pts;
+  ctx.setLineDash([4,7]); ctx.strokeStyle="rgba(143,211,255,.28)"; ctx.lineWidth=1.5;
+  ctx.beginPath(); p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]-scrollY):ctx.moveTo(q[0],q[1]-scrollY)); ctx.stroke(); ctx.setLineDash([]);
+  const lit=[]; for(let i=0;i<p.length&&main.cum[i]<comet;i++) lit.push(p[i]); lit.push(main.at(comet));
+  ctx.globalCompositeOperation="lighter";
+  for(const [w,a] of [[12,.07],[5,.2],[2,.95]]){
+    ctx.strokeStyle=`rgba(255,92,138,${a})`; ctx.lineWidth=w;
+    ctx.beginPath(); lit.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]-scrollY):ctx.moveTo(q[0],q[1]-scrollY)); ctx.stroke();
+  }
+  if(comet>20) for(let j=0;j<6;j++){ const s=(t*300+j*main.total/6)%comet; const q=main.at(s); ctx.drawImage(SPR.sky,q[0]-9,q[1]-scrollY-9,18,18); }
+
+  // stations
+  ctx.globalCompositeOperation="source-over";
+  ctx.font='600 12px "JetBrains Mono", monospace'; ctx.textBaseline="middle"; ctx.textAlign="left";
+  for(const st of stations){
+    const y=st.y-scrollY; if(y<-60||y>H+60) continue;
+    const on=comet>=st.s-1, stEl=st.el.querySelector(".st");
+    if(on&&!st.lit){ st.lit=true; rings.push({x:st.x,y:st.y,r:8,a:1}); for(let i=0;i<22;i++){const an=Math.random()*6.28,sp=60+Math.random()*200;sparks.push({x:st.x,y:st.y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,a:1});}
+      st.el.classList.add("hit"); chime(); if(stEl) stEl.textContent=stEl.textContent.replace("waiting","200 OK"); scramble(st.el.querySelector(".fig b")); }
+    if(!on&&st.lit){ st.lit=false; st.el.classList.remove("hit"); if(stEl) stEl.textContent=stEl.textContent.replace("200 OK","waiting"); }
+    const sz=st.name==="200 OK"?22:16;
+    ctx.fillStyle=on?"rgba(255,92,138,.18)":"rgba(6,20,36,.9)"; ctx.strokeStyle=on?"#ff5c8a":"rgba(143,211,255,.5)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.roundRect(st.x-sz,y-sz,sz*2,sz*2,7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=on?"#4dffa6":"rgba(143,211,255,.5)"; ctx.fillRect(st.x-sz+6,y-2,4,4);
+    ctx.fillRect(st.x-sz+12,y-2,sz*2-18,1.5); ctx.fillRect(st.x-sz+12,y+4,sz*2-24,1.5);
+    if(W>=760){ ctx.fillStyle=on?"#fff":"rgba(159,184,207,.8)"; ctx.fillText(st.name,st.x+sz+10,y); }
+    if(on){ ctx.globalCompositeOperation="lighter"; ctx.globalAlpha=.6+.4*Math.sin(t*3); ctx.drawImage(SPR.pink,st.x-40,y-40,80,80); ctx.globalAlpha=1; ctx.globalCompositeOperation="source-over"; }
+  }
+  ctx.globalCompositeOperation="lighter";
+  for(let i=rings.length-1;i>=0;i--){ const r=rings[i]; r.r+=220*dt; r.a-=1.4*dt; if(r.a<=0){rings.splice(i,1);continue;}
+    ctx.strokeStyle=`rgba(255,92,138,${r.a})`; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(r.x,r.y-scrollY,r.r,0,6.28); ctx.stroke(); }
+  for(let i=sparks.length-1;i>=0;i--){ const k=sparks[i]; k.x+=k.vx*dt; k.y+=k.vy*dt; k.vx*=.94; k.vy*=.94; k.a-=1.6*dt; if(k.a<=0){sparks.splice(i,1);continue;}
+    ctx.globalAlpha=k.a; ctx.drawImage(SPR.pink,k.x-7,k.y-scrollY-7,14,14); }
+  ctx.globalAlpha=1;
+  // comet
+  const c=main.at(comet);
+  for(let j=1;j<=24;j++){ const q=main.at(comet-j*7); ctx.globalAlpha=(1-j/24)*.8; const z=34*(1-j/30); ctx.drawImage(SPR.pink,q[0]-z/2,q[1]-scrollY-z/2,z,z); }
+  ctx.globalAlpha=1; ctx.drawImage(SPR.pink,c[0]-48,c[1]-scrollY-48,96,96);
+  ctx.globalCompositeOperation="source-over";
+}
+
+function updLog(){
+  let cur=0; stations.forEach((s,i)=>{ if(comet>=s.s-1) cur=i; });
+  rlItems.forEach((li,i)=>{ li.classList.toggle("done",i<cur); li.classList.toggle("cur",i===cur); });
+  const pr=main.total?comet/main.total:0; latEl.textContent=(pr*7).toFixed(1); barEl.style.width=(pr*100).toFixed(1)+"%"; hopEl.textContent=`hop ${Math.min(cur,8)}/8`;
+}
+const GL="01#%$&*<>/=+";
+function scramble(el){
+  if(!el||reduce) return; const v=el.dataset.v; let f=0;
+  const id=setInterval(()=>{ f++; el.textContent=[...v].map((ch,i)=>i<f/2?ch:GL[Math.random()*GL.length|0]).join(""); if(f/2>=v.length){clearInterval(id);el.textContent=v;} },35);
+}
+
+let last=performance.now(), running=true;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  scrollY=window.scrollY;
+  const diff=targetS()-comet; comet+=reduce?diff:Math.sign(diff)*Math.min(Math.abs(diff),Math.max(8,Math.abs(diff)*6*dt));
+  if(Math.random()<.08) spawn();
+  draw(reduce?0:dt);
+  updLog();
+  if(running&&!reduce) requestAnimationFrame(frame);
+}
+addEventListener("scroll",()=>{ if(reduce) frame(performance.now()); },{passive:true});
+addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+addEventListener("pointerdown",e=>{
+  let best=-1,bd=1e9; nodes.forEach((n,i)=>{ if(n.layer) return; const d=Math.hypot(n.x-e.clientX,n.y-scrollY-e.clientY); if(d<bd){bd=d;best=i;} });
+  if(best>=0&&bd<200){ nodes[best].heat=1; for(let i=0;i<8;i++) spawn(best); rings.push({x:nodes[best].x,y:nodes[best].y,r:4,a:.8}); }
+},{passive:true});
+document.addEventListener("visibilitychange",()=>{ running=!document.hidden; if(running&&!reduce){last=performance.now();requestAnimationFrame(frame);} });
+let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(reduce)frame(performance.now());},150);});
+
+const seen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add("seen");seen.unobserve(e.target);} }),{threshold:.2});
+document.querySelectorAll(".stop").forEach(s=>seen.observe(s));
+
+scrollY=window.scrollY; build();
+(document.fonts?.ready||Promise.resolve()).then(()=>build());
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
